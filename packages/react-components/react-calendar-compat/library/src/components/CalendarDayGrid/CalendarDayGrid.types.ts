@@ -178,6 +178,11 @@ export interface CalendarDayGridProps extends DayGridOptions {
    * marked.
    */
   getMarkedDays?: (startingDate: Date, endingDate: Date) => Date[];
+
+  /**
+   * The appearance of marked days in the calendar.
+   */
+  markedDayAppearance?:  'dot' | 'highlighted';
 }
 
 /**
@@ -293,6 +298,11 @@ export interface CalendarDayGridStyles {
    * The style applied to the marker on days to mark as important
    */
   dayMarker?: string;
+
+  /**
+  * The style applied to a marked day that is visually highlighted like a selected day.
+  */
+  dayMarkerHighlighted?: string;
 
   /**
    * The classname applied to the day "today" span

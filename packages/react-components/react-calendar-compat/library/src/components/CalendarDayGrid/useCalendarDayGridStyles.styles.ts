@@ -42,6 +42,7 @@ export const calendarDayGridClassNames: SlotClassNames<CalendarDayGridStyles> = 
   firstTransitionWeek: 'fui-CalendarDayGrid__firstTransitionWeek',
   lastTransitionWeek: 'fui-CalendarDayGrid__lastTransitionWeek',
   dayMarker: 'fui-CalendarDayGrid__dayMarker',
+  dayMarkerHighlighted: 'fui-CalendarDayGrid__dayMarkerHighlighted',
   dayTodayMarker: 'fui-CalendarDayGrid__dayTodayMarker',
 };
 
@@ -294,6 +295,8 @@ const useDayIsTodayStyles = makeStyles({
   },
 });
 
+
+
 const useDayTodayMarkerStyles = makeStyles({
   base: {
     display: 'flex',
@@ -367,6 +370,30 @@ const useDayMarkerStyles = makeStyles({
   },
 });
 
+const useDayMarkerHighlightedStyles = makeStyles({
+  base: {
+    color: tokens.colorNeutralForeground1Static,
+
+    [`& > .${calendarDayGridClassNames.dayMarker}`]: {
+      '@media (forced-colors: active)': {
+        backgroundColor: 'Window',
+      },
+    },
+
+    [`& > .${calendarDayGridClassNames.dayButton}`]: {
+      backgroundColor: tokens.colorBrandBackgroundInvertedSelected,
+      borderRadius: tokens.borderRadiusMedium,
+      // ...shorthands.border('1px', 'solid', tokens.colorBrandStroke1),
+      '@media (forced-colors: active)': {
+        backgroundColor: 'Highlight',
+        ...shorthands.borderColor('Highlight'),
+        color: 'HighlightText',
+        forcedColorAdjust: 'none',
+      },
+    },
+  },
+});
+
 const useCornerBorderAndRadiusStyles = makeStyles({
   corners: {
     [`&.${weekCornersClassNames.topRightCornerDate}`]: {
@@ -407,6 +434,7 @@ export const useCalendarDayGridStyles_unstable = (props: CalendarDayGridStylePro
   const firstTransitionWeekStyles = useFirstTransitionWeekStyles();
   const lastTransitionWeekStyles = useLastTransitionWeekStyles();
   const dayMarkerStyles = useDayMarkerStyles();
+  const dayMarkerHighlightedStyles = useDayMarkerHighlightedStyles();
   const cornerBorderAndRadiusStyles = useCornerBorderAndRadiusStyles();
   const dayTodayMarkerStyles = useDayTodayMarkerStyles();
 
@@ -466,6 +494,7 @@ export const useCalendarDayGridStyles_unstable = (props: CalendarDayGridStylePro
         lastTransitionWeekStyles.verticalBackward,
     ),
     dayMarker: mergeClasses(calendarDayGridClassNames.dayMarker, dayMarkerStyles.base),
+    dayMarkerHighlighted: mergeClasses(calendarDayGridClassNames.dayMarkerHighlighted, dayMarkerHighlightedStyles.base),
     dayTodayMarker: mergeClasses(calendarDayGridClassNames.dayTodayMarker, dayTodayMarkerStyles.base),
   };
 };

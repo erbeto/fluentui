@@ -51,6 +51,7 @@ export const CalendarGridDayCell: React.FunctionComponent<CalendarGridDayCellPro
     onNavigateDate,
     getDayInfosInRangeOfDay,
     getRefsFromDayInfos,
+    markedDayAppearance = 'dot',
   } = props;
   const cornerStyle = weekCorners?.[weekIndex + '_' + dayIndex] ?? '';
   const isNavigatedDate = compareDates(navigatedDate, day.originalDate);
@@ -221,6 +222,7 @@ export const CalendarGridDayCell: React.FunctionComponent<CalendarGridDayCellPro
         weekCorners && cornerStyle,
         day.isSelected && !day.isSingleSelected && classNames.daySelected,
         day.isSingleSelected && classNames.daySingleSelected,
+        day.isMarked && markedDayAppearance === 'highlighted' && classNames.dayMarkerHighlighted,
         !day.isInBounds && classNames.dayOutsideBounds,
         !day.isInMonth && classNames.dayOutsideNavigatedMonth,
       )}
@@ -253,7 +255,7 @@ export const CalendarGridDayCell: React.FunctionComponent<CalendarGridDayCellPro
         <span className={day.isToday ? mergeClasses(classNames.dayTodayMarker) : undefined}>
           {dateTimeFormatter.formatDay(day.originalDate)}
         </span>
-        {day.isMarked && <div aria-hidden="true" className={classNames.dayMarker} />}
+        {day.isMarked && markedDayAppearance === 'dot' && <div aria-hidden="true" className={classNames.dayMarker} />}
       </button>
     </td>
   );
